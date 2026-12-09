@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề 01 · Tài năng tiếng Anh lớp 3 · A1</title>
+<style>
+:root{--blue:#2563eb;--blue2:#dbeafe;--ink:#172554;--muted:#64748b;--bg:#f3f7ff;--green:#16a34a;--red:#dc2626;--line:#dbe4f0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#1e293b;font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;font-weight:700}
+.primary{background:var(--blue);color:white}.secondary{background:#e8eef8;color:#1e3a8a}.danger{background:#fee2e2;color:#991b1b}.soft{background:#eff6ff;color:#1d4ed8}
+.wrap{max-width:1180px;margin:auto;padding:18px}.hero{background:linear-gradient(135deg,#1d4ed8,#60a5fa);color:white;border-radius:22px;padding:26px;margin-bottom:18px;box-shadow:0 12px 28px #1e40af20}
+.hero h1{margin:0 0 6px;font-size:clamp(23px,4vw,34px)}.hero p{margin:0;opacity:.95}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px #0f172a08;margin-bottom:16px}
+.hidden{display:none!important}.muted{color:var(--muted)}.field{display:block;margin:18px 0 8px;font-weight:700}.name-input{width:100%;max-width:460px;padding:13px;border:1px solid #cbd5e1;border-radius:12px}
+.instructions{padding-left:20px}.instructions li{margin:6px 0}.start-actions{margin-top:18px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.timer{font-size:22px;font-weight:800;background:#dcfce7;color:#166534;padding:8px 16px;border-radius:12px;font-variant-numeric:tabular-nums}.timer.warning{background:#fee2e2;color:#b91c1c;animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.65}}
+.exam-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}.question-card{min-height:400px}.section-tag{display:inline-block;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700;margin-bottom:10px}
+.q-title{font-size:20px;font-weight:800;margin:4px 0 16px}.options{display:grid;gap:10px}.option{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:#f8fafc;border:2px solid #e2e8f0;color:#1e293b;padding:13px;border-radius:13px;font-weight:500}.option:hover{border-color:#93c5fd}.option.selected{background:#dbeafe;border-color:#3b82f6}.letter{font-weight:800;color:#1d4ed8;min-width:22px}
+.nav-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}.side h3{margin:0 0 10px}.question-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.qnum{padding:8px 0;background:#f1f5f9;color:#334155;border:1px solid #dbe4f0;border-radius:9px}.qnum.answered{background:#dbeafe;color:#1d4ed8;border-color:#93c5fd}.qnum.current{outline:3px solid #2563eb}.legend{font-size:12px;color:var(--muted);margin-top:12px}.audio-box{background:#f0f7ff;border:1px solid #bfdbfe;padding:14px;border-radius:14px;margin:14px 0}.audio-controls{display:flex;gap:8px;flex-wrap:wrap}.progress-row{display:flex;align-items:center;gap:10px;margin-top:10px}.progress-row input{flex:1;accent-color:#2563eb}.video-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#0f172a}.video-note{font-size:13px;color:#64748b;margin-top:8px}
+.result-score{display:flex;gap:12px;flex-wrap:wrap}.stat{flex:1;min-width:120px;background:#f8fafc;border:1px solid var(--line);padding:14px;border-radius:14px}.stat strong{display:block;font-size:26px;color:#1d4ed8}.result-item{border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}.result-item.correct{border-left:5px solid #16a34a}.result-item.wrong{border-left:5px solid #ef4444}.result-item.blank{border-left:5px solid #f59e0b}.answer-line{margin:7px 0}.correct-text{color:#15803d;font-weight:700}.wrong-text{color:#b91c1c;font-weight:700}.explain{background:#f8fafc;padding:10px 12px;border-radius:10px;margin-top:9px}
+.footer-note{text-align:center;color:#64748b;font-size:12px;padding:18px}
+@media(max-width:800px){.exam-layout{grid-template-columns:1fr}.side{order:-1}.question-grid{grid-template-columns:repeat(10,1fr)}.question-card{min-height:0}}
+@media(max-width:480px){.wrap{padding:10px}.panel{padding:15px}.question-grid{grid-template-columns:repeat(8,1fr)}.q-title{font-size:18px}.nav-actions button{flex:1}}
+@media print{body{background:white}.no-print,#startScreen,#examScreen,.hero{display:none!important}#resultScreen{display:block!important}.panel{box-shadow:none;border:0}.result-item{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>🌟 ĐỀ 01 · TÀI NĂNG TIẾNG ANH LỚP 3</h1>
+    <p>Trình độ A1 · 40 câu trắc nghiệm · Thời gian: 40 phút</p>
+  </header>
+
+  <section id="startScreen" class="panel">
+    <h2>🎒 Sẵn sàng chinh phục thử thách?</h2>
+    <p>Bài thi gồm 6 phần: Nghe hiểu, Xem video, Đọc hiểu, Giao tiếp, Ngữ pháp và Kiến thức liên môn.</p>
+    <ul class="instructions">
+      <li>Chọn một đáp án A, B, C hoặc D cho mỗi câu.</li>
+      <li>Em có thể bấm số câu ở Phiếu câu hỏi để di chuyển nhanh.</li>
+      <li>Phần nghe sử dụng giọng đọc tiếng Anh có sẵn trong trình duyệt. Hãy bật loa.</li>
+      <li>Đồng hồ sẽ tự động nộp bài khi hết 40 phút. Em có thể nộp sớm bất cứ lúc nào.</li>
+    </ul>
+    <label class="field" for="studentName">Họ và tên học sinh</label>
+    <input id="studentName" class="name-input" maxlength="80" placeholder="Ví dụ: Nguyễn Minh Anh" autocomplete="name">
+    <div class="start-actions"><button class="primary" id="startBtn">Bắt đầu làm bài →</button></div>
+    <p class="muted" style="font-size:13px;margin-top:14px">Lưu ý: Đây là đề luyện tập mẫu. Phần video có thể thay bằng video VOA Learning English do giáo viên chọn.</p>
+  </section>
+
+  <section id="examScreen" class="hidden">
+    <div class="topbar">
+      <div><strong id="studentLabel"></strong><div class="muted">Đề 01 · 40 câu</div></div>
+      <div class="timer" id="timer">40:00</div>
+    </div>
+    <div class="exam-layout">
+      <main class="panel question-card">
+        <div id="questionContent"></div>
+        <div class="nav-actions">
+          <button class="secondary" id="prevBtn">← Câu trước</button>
+          <button class="primary" id="nextBtn">Câu tiếp →</button>
+          <button class="danger" id="submitBtn">Nộp bài</button>
+        </div>
+      </main>
+      <aside class="panel side">
+        <h3>📝 Phiếu câu hỏi</h3>
+        <div class="question-grid" id="questionGrid"></div>
+        <div class="legend">🟦 Đã chọn · Viền xanh: câu hiện tại</div>
+        <hr style="border:0;border-top:1px solid #e2e8f0;margin:16px 0">
+        <div><strong id="progressText">Đã trả lời: 0/40</strong></div>
+        <div style="height:8px;background:#e2e8f0;border-radius:20px;margin-top:8px;overflow:hidden"><div id="progressBar" style="height:100%;width:0;background:#3b82f6"></div></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="resultScreen" class="hidden">
+    <div class="panel">
+      <h2>🏆 Kết quả bài thi</h2>
+      <p id="resultStudent" class="muted"></p>
+      <div class="result-score">
+        <div class="stat"><span>Điểm / 10</span><strong id="score">0</strong></div>
+        <div class="stat"><span>Số câu đúng</span><strong id="rightCount">0</strong></div>
+        <div class="stat"><span>Số câu sai</span><strong id="wrongCount">0</strong></div>
+        <div class="stat"><span>Bỏ trống</span><strong id="blankCount">0</strong></div>
+      </div>
+      <p id="resultMessage" style="font-weight:700;color:#1d4ed8"></p>
+      <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <button class="soft" id="filterWrong">Xem câu sai / bỏ trống</button>
+        <button class="secondary" id="filterAll">Xem tất cả câu</button>
+        <button class="primary" id="downloadBtn">Tải kết quả gửi cô (.txt)</button>
+        <button class="secondary" id="copyBtn">Sao chép kết quả</button>
+        <button class="secondary" onclick="window.print()">In phần chữa bài</button>
+      </div>
+    </div>
+    <div id="reviewList"></div>
+  </section>
+  <div class="footer-note">Bài thi mẫu ngoại tuyến · Không thu thập hay gửi dữ liệu học sinh lên máy chủ</div>
+</div>
+<script>
+const questions = [
+{section:"Phần 1 · Nghe hiểu",type:"listen",text:"Listen and choose the correct answer.",q:"What is the girl's name?",o:["Anna","Emma","Lucy","Mary"],a:0,e:"Trong đoạn nghe, bạn nhỏ giới thiệu: “My name is Anna.” Vì vậy đáp án đúng là Anna."},
+{section:"Phần 1 · Nghe hiểu",type:"listen",text:"Listen and choose the correct answer.",q:"How old is Anna?",o:["Seven","Eight","Nine","Ten"],a:1,e:"Anna nói “I am eight years old”, nghĩa là bạn ấy tám tuổi."},
+{section:"Phần 1 · Nghe hiểu",type:"listen",text:"Listen and choose the correct answer.",q:"What is Anna's favourite colour?",o:["Red","Blue","Green","Yellow"],a:2,e:"Anna thích màu xanh lá cây: “My favourite colour is green.”"},
+{section:"Phần 1 · Nghe hiểu",type:"listen",text:"Listen and choose the correct answer.",q:"What pet does Anna have?",o:["A cat","A dog","A fish","A bird"],a:1,e:"Anna có một chú chó. “I have a dog.”"},
+{section:"Phần 1 · Nghe hiểu",type:"listen",text:"Listen and choose the correct answer.",q:"What day is the school trip?",o:["Monday","Wednesday","Friday","Sunday"],a:2,e:"Thông báo cho biết chuyến đi của trường diễn ra vào Friday (thứ Sáu)."},
+{section:"Phần 1 · Nghe hiểu",type:"listen",text:"Listen and choose the correct answer.",q:"Where will the children go?",o:["The zoo","The park","The library","The farm"],a:0,e:"Các bạn sẽ đến sở thú: “We are going to the zoo.”"},
+{section:"Phần 1 · Nghe hiểu",type:"listen",text:"Listen and choose the correct answer.",q:"What time do they meet?",o:["At eight o'clock","At nine o'clock","At ten o'clock","At eleven o'clock"],a:1,e:"Các bạn tập trung lúc 9 giờ: “Meet at nine o'clock.”"},
+{section:"Phần 1 · Nghe hiểu",type:"listen",text:"Listen and choose the correct answer.",q:"What should the children bring?",o:["A ball","A book","A lunch box","A toy car"],a:2,e:"Các bạn cần mang theo hộp đồ ăn trưa (a lunch box)."},
+{section:"Phần 2 · Xem video",type:"video",text:"Watch the short English situation video, then answer.",q:"A boy meets a new friend. What does he say first?",o:["Good night!","Hello!","Goodbye!","I'm sorry."],a:1,e:"Khi gặp một người bạn mới, lời chào tự nhiên là “Hello!”"},
+{section:"Phần 2 · Xem video",type:"video",text:"Watch the short English situation video, then answer.",q:"How can you ask someone's name?",o:["How old are you?","Where are you?","What's your name?","How are you?"],a:2,e:"“What's your name?” có nghĩa là “Bạn tên là gì?”"},
+{section:"Phần 2 · Xem video",type:"video",text:"Watch the short English situation video, then answer.",q:"The new friend says: “I'm Ben.” What is Ben?",o:["His name","His age","His school","His favourite food"],a:0,e:"“I'm Ben” là cách giới thiệu tên. Ben là tên của bạn ấy."},
+{section:"Phần 2 · Xem video",type:"video",text:"Watch the short English situation video, then answer.",q:"What is a polite reply to “Nice to meet you”?",o:["I'm ten.","Nice to meet you, too.","It's a pen.","See you yesterday."],a:1,e:"Đáp lại lịch sự “Nice to meet you” là “Nice to meet you, too.”"},
+{section:"Phần 3 · Đọc hiểu",type:"read",text:"Read the passage: “Tom is a pupil. He is nine years old. He goes to school by bus. His favourite subject is English. He has two best friends, Sam and Peter.”",q:"How old is Tom?",o:["Eight","Nine","Ten","Eleven"],a:1,e:"Bài đọc viết “He is nine years old”, nghĩa là Tom chín tuổi."},
+{section:"Phần 3 · Đọc hiểu",type:"read",text:"Read the passage about Tom.",q:"How does Tom go to school?",o:["By bike","By car","By bus","On foot"],a:2,e:"“He goes to school by bus” nghĩa là Tom đi học bằng xe buýt."},
+{section:"Phần 3 · Đọc hiểu",type:"read",text:"Read the passage about Tom.",q:"What is Tom's favourite subject?",o:["Maths","English","Art","Music"],a:1,e:"Môn học yêu thích của Tom là English (tiếng Anh)."},
+{section:"Phần 3 · Đọc hiểu",type:"read",text:"Read the passage about Tom.",q:"How many best friends does Tom have?",o:["One","Two","Three","Four"],a:1,e:"Tom có hai người bạn thân: Sam và Peter."},
+{section:"Phần 3 · Đọc hiểu",type:"read",text:"Read the passage: “It is Saturday. Lily is in the garden with her mother. They plant five flowers. Lily waters the flowers every morning. She likes the garden because it is beautiful.”",q:"Where is Lily?",o:["In the kitchen","In the garden","At school","In the shop"],a:1,e:"Câu đầu đoạn văn cho biết Lily đang ở trong vườn (in the garden)."},
+{section:"Phần 3 · Đọc hiểu",type:"read",text:"Read the passage about Lily.",q:"Who is with Lily?",o:["Her father","Her sister","Her mother","Her teacher"],a:2,e:"Lily ở trong vườn cùng mẹ: “with her mother.”"},
+{section:"Phần 3 · Đọc hiểu",type:"read",text:"Read the passage about Lily.",q:"How many flowers do they plant?",o:["Three","Four","Five","Six"],a:2,e:"Hai mẹ con trồng năm bông hoa: “They plant five flowers.”"},
+{section:"Phần 3 · Đọc hiểu",type:"read",text:"Read the passage about Lily.",q:"When does Lily water the flowers?",o:["Every morning","Every evening","On Sunday","At night"],a:0,e:"Lily tưới hoa mỗi buổi sáng: “every morning.”"},
+{section:"Phần 4 · Giao tiếp",type:"",text:"Choose the best response.",q:"“Good morning, teacher!”",o:["Good morning, class!","Good night!","I'm seven.","Thank you."],a:0,e:"“Good morning” là lời chào buổi sáng; giáo viên có thể đáp lại “Good morning, class!”"},
+{section:"Phần 4 · Giao tiếp",text:"Choose the best response.",q:"“Would you like some milk?”",o:["I'm a pupil.","Yes, please.","It's Monday.","I'm fine."],a:1,e:"Khi được mời dùng sữa, câu trả lời lịch sự là “Yes, please.”"},
+{section:"Phần 4 · Giao tiếp",text:"Choose the best response.",q:"“Thank you very much.”",o:["You're welcome.","Goodbye.","I'm sorry.","Here you are."],a:0,e:"“You're welcome” là câu đáp lại lời cảm ơn."},
+{section:"Phần 4 · Giao tiếp",text:"Choose the best response.",q:"“Where is the library?”",o:["I'm ten.","It's next to the park.","I like apples.","At seven o'clock."],a:1,e:"Câu hỏi hỏi vị trí thư viện; “It's next to the park” trả lời vị trí."},
+{section:"Phần 5 · Ngữ pháp",text:"Choose the correct answer.",q:"She _____ my sister.",o:["am","are","is","be"],a:2,e:"Chủ ngữ “She” đi với động từ to be “is” ở thì hiện tại đơn."},
+{section:"Phần 5 · Ngữ pháp",text:"Choose the correct answer.",q:"I _____ two pencils.",o:["has","have","having","is"],a:1,e:"Với chủ ngữ “I”, ta dùng “have”: I have two pencils."},
+{section:"Phần 5 · Ngữ pháp",text:"Choose the correct answer.",q:"There _____ three books on the desk.",o:["is","am","are","be"],a:2,e:"Danh từ số nhiều “three books” đi với “There are”."},
+{section:"Phần 5 · Ngữ pháp",text:"Choose the correct answer.",q:"What _____ is it? — It is blue.",o:["day","colour","time","name"],a:1,e:"Câu trả lời “It is blue” nói về màu sắc, nên hỏi “What colour...?”"},
+{section:"Phần 5 · Ngữ pháp",text:"Choose the correct answer.",q:"My birthday is _____ May.",o:["in","on","at","to"],a:0,e:"Dùng giới từ “in” với tháng: in May."},
+{section:"Phần 5 · Ngữ pháp",text:"Choose the correct answer.",q:"He _____ football every Sunday.",o:["play","plays","playing","are play"],a:1,e:"Chủ ngữ “He” ở hiện tại đơn: động từ thêm -s, thành “plays”."},
+{section:"Phần 5 · Ngữ pháp",text:"Choose the correct answer.",q:"_____ you like bananas?",o:["Does","Are","Do","Is"],a:2,e:"Câu hỏi hiện tại đơn với chủ ngữ “you” dùng trợ động từ “Do”."},
+{section:"Phần 5 · Ngữ pháp",text:"Choose the correct answer.",q:"This is _____ orange.",o:["a","an","thee","are"],a:1,e:"“Orange” bắt đầu bằng âm nguyên âm, nên dùng mạo từ “an”."},
+{section:"Phần 6 · Kiến thức liên môn",text:"Science · Choose the correct answer.",q:"Which animal can fly?",o:["A fish","A bird","A cow","A cat"],a:1,e:"Chim (a bird) có cánh và có thể bay."},
+{section:"Phần 6 · Kiến thức liên môn",text:"Science · Choose the correct answer.",q:"What do plants need to grow?",o:["Sunlight and water","Plastic and toys","Books and pens","Shoes and bags"],a:0,e:"Cây cần ánh sáng mặt trời và nước để phát triển."},
+{section:"Phần 6 · Kiến thức liên môn",text:"Maths · Choose the correct answer.",q:"What is 7 + 5?",o:["10","11","12","13"],a:2,e:"7 + 5 = 12."},
+{section:"Phần 6 · Kiến thức liên môn",text:"Maths · Choose the correct answer.",q:"A triangle has _____ sides.",o:["Two","Three","Four","Five"],a:1,e:"Hình tam giác (triangle) có ba cạnh."},
+{section:"Phần 6 · Kiến thức liên môn",text:"Geography · Choose the correct answer.",q:"Which one is a country?",o:["Asia","Vietnam","The Pacific Ocean","Mount Everest"],a:1,e:"Vietnam (Việt Nam) là một quốc gia. Asia là châu lục."},
+{section:"Phần 6 · Kiến thức liên môn",text:"Geography · Choose the correct answer.",q:"Where does the sun rise?",o:["In the west","In the north","In the east","In the south"],a:2,e:"Mặt trời mọc ở phía đông (the east)."},
+{section:"Phần 6 · Kiến thức liên môn",text:"Science · Choose the correct answer.",q:"Which part of the body helps us hear?",o:["Eyes","Ears","Hands","Feet"],a:1,e:"Tai (ears) giúp chúng ta nghe âm thanh."},
+{section:"Phần 6 · Kiến thức liên môn",text:"Science · Choose the correct answer.",q:"Which season is usually the coldest?",o:["Summer","Spring","Autumn","Winter"],a:3,e:"Winter (mùa đông) thường là mùa lạnh nhất."}
+];
+
+const listenScripts = [
+"Hello! My name is Anna. I am eight years old. My favourite colour is green. I have a dog. His name is Max. I love my dog.",
+"Hello, children! Our school trip is on Friday. We are going to the zoo. Please meet at nine o'clock at the school gate. Bring your lunch box and a bottle of water. See you!"
+];
+let answers=Array(40).fill(null), current=0, remaining=40*60, timerId=null, submitted=false, filterMode="all", speechStart=0, speechDuration=1, speechTick=null;
+const $=id=>document.getElementById(id);
+function startExam(){
+ const name=$("studentName").value.trim(); if(!name){alert("Em hãy nhập họ và tên trước khi bắt đầu nhé!");$("studentName").focus();return;}
+ $("studentLabel").textContent="Học sinh: "+name;
+ $("startScreen").classList.add("hidden");$("examScreen").classList.remove("hidden");
+ renderGrid();renderQuestion();updateProgress();
+ timerId=setInterval(()=>{remaining--;updateTimer();if(remaining<=0){clearInterval(timerId);submitExam(true)}},1000);updateTimer();
+}
+function updateTimer(){let m=Math.floor(remaining/60),s=remaining%60;$("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");$("timer").classList.toggle("warning",remaining<=300)}
+function renderGrid(){$("questionGrid").innerHTML=questions.map((q,i)=>`<button class="qnum ${answers[i]!==null?"answered":""} ${i===current?"current":""}" onclick="goTo(${i})" aria-label="Câu ${i+1}">${i+1}</button>`).join("")}
+function renderQuestion(){
+ const q=questions[current], sectionStart=current<8?"Nghe hiểu":current<12?"Xem video":current<20?"Đọc hiểu":current<24?"Giao tiếp tình huống":current<32?"Ngữ pháp":"Kiến thức liên môn";
+ let extra="";
+ if(current===0)extra+=audioPanel();
+ if(current===4)extra+=audioPanel();
+ if(current===8)extra+=`<div class="audio-box"><strong>🎬 Video tình huống tiếng Anh</strong><div style="margin-top:10px"><iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLS6v5V7b7d5situation" title="VOA Learning English video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><div class="video-note">Nếu video không phát, giáo viên có thể thay đường dẫn nhúng trong biến VIDEO_EMBED ở cuối mã nguồn bằng video VOA Learning English được phép nhúng. Không mở tab mới.</div></div>`;
+ if(current===12)extra+=`<div class="audio-box"><strong>📖 Đoạn đọc 1 · Tom</strong><p>Tom is a pupil. He is nine years old. He goes to school by bus. His favourite subject is English. He has two best friends, Sam and Peter.</p></div>`;
+ if(current===16)extra+=`<div class="audio-box"><strong>📖 Đoạn đọc 2 · Lily</strong><p>It is Saturday. Lily is in the garden with her mother. They plant five flowers. Lily waters the flowers every morning. She likes the garden because it is beautiful.</p></div>`;
+ $("questionContent").innerHTML=`<div class="section-tag">${q.section} · Câu ${current+1}/40</div>${extra}<div class="muted" style="font-size:14px;margin:8px 0">${q.text}</div><div class="q-title">${current+1}. ${q.q}</div><div class="options">${q.o.map((v,j)=>`<button class="option ${answers[current]===j?"selected":""}" onclick="choose(${j})"><span class="letter">${"ABCD"[j]}.</span><span>${v}</span></button>`).join("")}</div>`;
+ $("prevBtn").disabled=current===0;$("prevBtn").style.opacity=current===0?".45":"1";$("nextBtn").textContent=current===39?"Đến câu đầu ↻":"Câu tiếp →";renderGrid();
+}
+function audioPanel(){return `<div class="audio-box"><strong>🔊 Bài nghe tiếng Anh</strong><p class="muted" style="margin:4px 0 10px">Chọn Nghe hoặc Nghe chậm. Em có thể nghe lại nhiều lần.</p><div class="audio-controls"><button class="primary" onclick="playListen(${current===0?0:1},1)">▶ Nghe</button><button class="secondary" onclick="playListen(${current===0?0:1},0.78)">🐢 Nghe chậm</button><button class="danger" onclick="stopListen()">■ Dừng</button></div><div class="progress-row"><span>▶</span><input id="audioProgress" type="range" min="0" max="100" value="0" disabled><span id="audioTime">00:00</span></div><div class="muted" style="font-size:12px">Giọng đọc phụ thuộc vào ngôn ngữ được cài trên trình duyệt/thiết bị.</div></div>`}
+function playListen(idx,rate){
+ if(!("speechSynthesis" in window)){alert("Trình duyệt này chưa hỗ trợ đọc văn bản. Hãy thử Chrome, Edge hoặc Safari mới.");return}
+ stopListen();const text=listenScripts[idx],u=new SpeechSynthesisUtterance(text);u.lang="en-GB";u.rate=rate;u.pitch=1.05;
+ const voices=speechSynthesis.getVoices();const en=voices.find(v=>/^en-GB/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));if(en)u.voice=en;
+ speechDuration=Math.max(1,text.split(/\s+/).length*0.42/rate);speechStart=Date.now();
+ u.onend=()=>{clearInterval(speechTick);const p=$("audioProgress");if(p)p.value=100;const t=$("audioTime");if(t)t.textContent="00:00"};
+ speechSynthesis.speak(u);speechTick=setInterval(()=>{let elapsed=(Date.now()-speechStart)/1000;const p=$("audioProgress"),t=$("audioTime");if(p)p.value=Math.min(99,elapsed/speechDuration*100);if(t){let left=Math.max(0,Math.ceil(speechDuration-elapsed));t.textContent="00:"+String(left).padStart(2,"0")}},250);
+}
+function stopListen(){if("speechSynthesis"in window)speechSynthesis.cancel();clearInterval(speechTick);const p=$("audioProgress"),t=$("audioTime");if(p)p.value=0;if(t)t.textContent="00:00"}
+function choose(i){answers[current]=i;renderQuestion();updateProgress()}
+function goTo(i){current=i;renderQuestion()}
+function updateProgress(){let n=answers.filter(x=>x!==null).length;$("progressText").textContent=`Đã trả lời: ${n}/40`;$("progressBar").style.width=(n/40*100)+"%"}
+function submitExam(auto=false){
+ if(submitted)return;let blank=answers.filter(x=>x===null).length;
+ if(!auto&&blank>0&&!confirm(`Em còn ${blank} câu chưa trả lời. Em có chắc chắn muốn nộp bài không?`))return;
+ if(!auto&&blank===0&&!confirm("Em chắc chắn muốn nộp bài?"))return;
+ submitted=true;clearInterval(timerId);stopListen();
+ const right=questions.filter((q,i)=>answers[i]===q.a).length,wrong=40-right-blank,score=(right/40*10).toFixed(2);
+ $("examScreen").classList.add("hidden");$("resultScreen").classList.remove("hidden");
+ $("resultStudent").textContent="Học sinh: "+$("studentName").value.trim()+" · Thời gian còn lại: "+$("timer").textContent;
+ $("score").textContent=score;$("rightCount").textContent=right;$("wrongCount").textContent=wrong;$("blankCount").textContent=blank;
+ $("resultMessage").textContent=right>=36?"Xuất sắc! Em làm bài rất tốt! 🌟":right>=28?"Rất khá! Hãy tiếp tục cố gắng nhé!":right>=20?"Em đã có cố gắng. Hãy xem phần chữa bài để tiến bộ hơn!":"Đừng nản lòng! Ôn lại từng phần và thử sức lần nữa nhé!";
+ renderReview("all");window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderReview(mode){
+ filterMode=mode;const list=questions.map((q,i)=>({q,i,ok:answers[i]===q.a,blank:answers[i]===null})).filter(x=>mode==="all"||!x.ok);
+ $("reviewList").innerHTML=list.map(({q,i,ok,blank})=>`<article class="result-item ${ok?"correct":blank?"blank":"wrong"}"><div class="section-tag">${q.section} · Câu ${i+1}</div><div style="font-weight:800;margin:5px 0">${q.q}</div>${q.o.map((v,j)=>`<div class="answer-line ${j===q.a?"correct-text":j===answers[i]?"wrong-text":""}">${"ABCD"[j]}. ${v} ${j===q.a?"✓ Đáp án đúng":j===answers[i]?"← Em đã chọn":""}</div>`).join("")}<div class="explain"><strong>${ok?"Chính xác!":blank?"Em bỏ trống câu này.":"Chưa chính xác."}</strong> ${q.e}</div></article>`).join("");
+}
+function makeReport(){
+ let right=questions.filter((q,i)=>answers[i]===q.a).length,blank=answers.filter(x=>x===null).length,wrong=40-right-blank;
+ let lines=[ "KẾT QUẢ BÀI THI THỬ TIẾNG ANH LỚP 3","Họ và tên: "+$("studentName").value.trim(),"Điểm: "+(right/4).toFixed(2)+"/10","Đúng: "+right+" | Sai: "+wrong+" | Bỏ trống: "+blank,"","CHI TIẾT ĐÁP ÁN:" ];
+ questions.forEach((q,i)=>{lines.push(`${i+1}. ${q.q}`,`   Em chọn: ${answers[i]===null?"Bỏ trống":"ABCD"[answers[i]]+" - "+q.o[answers[i]]}`,`   Đáp án: ${"ABCD"[q.a]} - ${q.o[q.a]}`,`   Giải thích: ${q.e}`,"")});
+ return lines.join("\n");
+}
+$("startBtn").addEventListener("click",startExam);
+$("prevBtn").addEventListener("click",()=>{if(current>0)goTo(current-1)});
+$("nextBtn").addEventListener("click",()=>goTo((current+1)%40));
+$("submitBtn").addEventListener("click",()=>submitExam(false));
+$("filterWrong").addEventListener("click",()=>renderReview("wrong"));
+$("filterAll").addEventListener("click",()=>renderReview("all"));
+$("downloadBtn").addEventListener("click",()=>{const blob=new Blob(["\ufeff"+makeReport()],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="Ket-qua-tieng-Anh-"+($("studentName").value.trim().replace(/\s+/g,"-")||"hoc-sinh")+".txt";a.click();URL.revokeObjectURL(url)});
+$("copyBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(makeReport());alert("Đã sao chép kết quả!")}catch(e){const ta=document.createElement("textarea");ta.value=makeReport();document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();alert("Đã sao chép kết quả!") }});
+</script>
+</body>
+</html>
