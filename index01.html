@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề 01 · Tài năng tiếng Anh lớp 11 · Trình độ B1</title>
+<style>
+  :root {
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --primary-light: #e0e7ff;
+    --accent: #0284c7;
+    --accent-light: #e0f2fe;
+    --success: #16a34a;
+    --success-light: #dcfce7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --warning: #d97706;
+    --warning-light: #fef3c7;
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .topbar {
+    background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #6366f1 100%);
+    color: #fff;
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(49, 46, 129, 0.25);
+  }
+
+  .topbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .exam-title-wrap h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+
+  .exam-title-wrap p {
+    font-size: 0.85rem;
+    opacity: 0.92;
+  }
+
+  .timer-box {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1.15rem;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    transition: all 0.3s ease;
+  }
+
+  .timer-box.warning {
+    background: #dc2626;
+    border-color: #fecaca;
+    animation: pulse 1s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 24px auto;
+    padding: 0 16px 40px;
+  }
+
+  /* Start Screen */
+  .start-card {
+    max-width: 680px;
+    margin: 24px auto;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+  }
+
+  .badge-level {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .start-card h2 {
+    font-size: 1.55rem;
+    color: #0f172a;
+    margin-bottom: 8px;
+  }
+
+  .start-desc {
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-size: 0.96rem;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .info-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .info-item strong {
+    display: block;
+    font-size: 1.15rem;
+    color: var(--primary-dark);
+  }
+
+  .info-item span {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .guide-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 22px;
+    font-size: 0.93rem;
+  }
+
+  .guide-box h3 {
+    font-size: 0.98rem;
+    color: #92400e;
+    margin-bottom: 8px;
+  }
+
+  .guide-box ul {
+    padding-left: 20px;
+    color: #78350f;
+  }
+
+  .guide-box li {
+    margin-bottom: 5px;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 1rem;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus {
+    border-color: var(--primary);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+  }
+
+  .btn-success {
+    background: var(--success);
+    color: #fff;
+  }
+
+  .btn-success:hover {
+    background: #15803d;
+  }
+
+  .btn-outline {
+    background: #fff;
+    color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+
+  .btn-outline:hover {
+    background: #f1f5f9;
+  }
+
+  .btn-start {
+    width: 100%;
+    padding: 14px;
+    font-size: 1.08rem;
+  }
+
+  /* Quiz Layout */
+  .quiz-layout {
+    display: none;
+    grid-template-columns: 1fr 310px;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .question-panel {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+  }
+
+  .part-banner {
+    background: linear-gradient(90deg, #eef2ff, #f8fafc);
+    border-left: 4px solid var(--primary);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+  }
+
+  .part-banner h3 {
+    font-size: 1.02rem;
+    color: var(--primary-dark);
+    margin-bottom: 3px;
+  }
+
+  .part-banner p {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  /* Media Box: Audio & Video & Reading */
+  .media-card {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+
+  .media-source-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: var(--primary-light);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .audio-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .btn-audio {
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    border: 1.5px solid #a5b4fc;
+    background: #fff;
+    color: var(--primary-dark);
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-audio:hover {
+    background: #eef2ff;
+  }
+
+  .btn-audio.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .btn-audio.stop {
+    border-color: #fca5a5;
+    color: #dc2626;
+  }
+
+  .btn-audio.stop:hover {
+    background: #fef2f2;
+  }
+
+  .audio-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .audio-progress {
+    flex: 1;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .audio-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #4f46e5, #818cf8);
+    transition: width 0.2s linear;
+  }
+
+  .audio-status {
+    font-size: 0.82rem;
+    color: var(--muted);
+    min-width: 95px;
+    text-align: right;
+    font-weight: 600;
+  }
+
+  /* Video Situation Box */
+  .video-stage {
+    background: #0f172a;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #334155;
+    margin-bottom: 6px;
+  }
+
+  .video-screen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 290px;
+    background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 62%, #e2e8f0 62%, #cbd5e1 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14px;
+    overflow: hidden;
+  }
+
+  .video-header-overlay {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .voa-badge {
+    background: rgba(15, 23, 42, 0.86);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.4px;
+  }
+
+  .scene-characters {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 6px 12px;
+  }
+
+  .char-box {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 2px solid #fff;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: transform 0.25s;
+  }
+
+  .char-box.speaking {
+    transform: scale(1.07);
+    border-color: #4f46e5;
+    background: #eef2ff;
+  }
+
+  .char-avatar {
+    font-size: 2.2rem;
+    line-height: 1.2;
+  }
+
+  .char-name {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  .subtitle-bar {
+    background: rgba(15, 23, 42, 0.92);
+    color: #f8fafc;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.93rem;
+    font-weight: 500;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .video-controls-bar {
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-video {
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-video:hover {
+    background: #3730a3;
+  }
+
+  .btn-video.secondary {
+    background: #475569;
+  }
+
+  .reading-box {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: #0f172a;
+  }
+
+  .reading-box h4 {
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+    font-size: 1.04rem;
+  }
+
+  /* Question Content */
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .q-number {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+
+  .q-status-pill {
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .q-status-pill.answered {
+    background: var(--accent-light);
+    color: #0369a1;
+  }
+
+  .q-text {
+    font-size: 1.08rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+    color: #0f172a;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.18s;
+    background: #fff;
+  }
+
+  .option-item:hover {
+    border-color: #a5b4fc;
+    background: #f8fafc;
+  }
+
+  .option-item.selected {
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+
+  .option-letter {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.95rem;
+  }
+
+  .option-item.selected .option-letter {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .option-label {
+    font-size: 0.99rem;
+    color: #1e293b;
+  }
+
+  .nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  /* Answer Sheet Sidebar */
+  .sidebar-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+    position: sticky;
+    top: 82px;
+  }
+
+  .sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .sidebar-header h3 {
+    font-size: 1rem;
+    color: #0f172a;
+  }
+
+  .progress-counter {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+
+  .legend-row {
+    display: flex;
+    gap: 12px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .legend-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin-right: 4px;
+  }
+
+  .dot-done {
+    background: #bae6fd;
+    border: 1px solid #0284c7;
+  }
+
+  .dot-empty {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+  }
+
+  .dot-current {
+    border: 2px solid #3730a3;
+  }
+
+  .answer-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+
+  .q-cell {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #334155;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .q-cell:hover {
+    border-color: var(--primary);
+  }
+
+  .q-cell.answered {
+    background: #bae6fd;
+    border-color: #0284c7;
+    color: #0c4a6e;
+  }
+
+  .q-cell.current {
+    box-shadow: 0 0 0 2.5px var(--primary);
+  }
+
+  .btn-submit-side {
+    width: 100%;
+    padding: 12px;
+  }
+
+  /* Result Screen */
+  .result-screen {
+    display: none;
+  }
+
+  .score-summary-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 22px;
+    text-align: center;
+  }
+
+  .student-banner {
+    font-size: 1.05rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .score-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4f46e5, #3730a3);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 14px auto;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+  }
+
+  .score-circle .score-num {
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .score-circle .score-max {
+    font-size: 0.85rem;
+    opacity: 0.92;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 540px;
+    margin: 18px auto;
+  }
+
+  .stat-box {
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 700;
+  }
+
+  .stat-box.correct {
+    background: var(--success-light);
+    color: var(--success);
+  }
+
+  .stat-box.wrong {
+    background: var(--danger-light);
+    color: var(--danger);
+  }
+
+  .stat-box.blank {
+    background: #f1f5f9;
+    color: #475569;
+  }
+
+  .stat-box span {
+    display: block;
+    font-size: 1.35rem;
+  }
+
+  .action-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+    background: var(--card);
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .filter-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  .filter-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .review-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    border-left: 5px solid #cbd5e1;
+  }
+
+  .review-card.is-correct {
+    border-left-color: var(--success);
+  }
+
+  .review-card.is-wrong {
+    border-left-color: var(--danger);
+  }
+
+  .review-card.is-blank {
+    border-left-color: var(--warning);
+  }
+
+  .review-q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .review-badge {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .review-badge.correct {
+    background: var(--success-light);
+    color: var(--success);
+  }
+
+  .review-badge.wrong {
+    background: var(--danger-light);
+    color: var(--danger);
+  }
+
+  .review-badge.blank {
+    background: var(--warning-light);
+    color: var(--warning);
+  }
+
+  .review-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .rev-opt {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    font-size: 0.92rem;
+    background: #f8fafc;
+  }
+
+  .rev-opt.right-ans {
+    background: var(--success-light);
+    border-color: #86efac;
+    color: #14532d;
+    font-weight: 700;
+  }
+
+  .rev-opt.user-wrong {
+    background: var(--danger-light);
+    border-color: #fca5a5;
+    color: #7f1d1d;
+    text-decoration: line-through;
+  }
+
+  .explain-box {
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.92rem;
+    color: #1e1b4b;
+    margin-top: 8px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-box {
+    background: #fff;
+    max-width: 430px;
+    width: 100%;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    text-align: center;
+  }
+
+  .modal-box h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+  }
+
+  .modal-box p {
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+    z-index: 1000;
+  }
+
+  .toast.show {
+    opacity: 1;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .quiz-layout {
+      grid-template-columns: 1fr;
+    }
+    .sidebar-card {
+      position: static;
+    }
+    .answer-grid {
+      grid-template-columns: repeat(8, 1fr);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .info-grid {
+      grid-template-columns: 1fr;
+    }
+    .answer-grid {
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .stats-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Print Styles */
+  @media print {
+    .topbar, .action-toolbar, .filter-bar, .no-print {
+      display: none !important;
+    }
+    body {
+      background: #fff;
+    }
+    .container {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+    }
+    .review-card {
+      break-inside: avoid;
+      border: 1px solid #ccc;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="exam-title-wrap">
+      <h1>Đề 01 · Tài năng tiếng Anh lớp 11 · Trình độ B1</h1>
+      <p id="headerSubtitle">Bài luyện thi trực tuyến · 40 câu trắc nghiệm · 40 phút</p>
+    </div>
+    <div class="timer-box" id="timerBox">
+      <span>⏱️</span>
+      <span id="timerDisplay">40:00</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- 1. MÀN HÌNH BẮT ĐẦU -->
+  <section class="start-card" id="startScreen">
+    <span class="badge-level">CEFR B1 · Trung học Phổ thông (Lớp 11)</span>
+    <h2>Đề 01 · Tài năng tiếng Anh lớp 11</h2>
+    <p class="start-desc">Bài thi đánh giá năng lực tiếng Anh bậc trung cấp chuẩn CEFR B1 gồm 6 phần: Nghe hiểu, Xem tình huống, Đọc hiểu, Giao tiếp, Ngữ pháp và Kiến thức liên môn.</p>
+
+    <div class="info-grid">
+      <div class="info-item">
+        <strong>40 câu</strong>
+        <span>Trắc nghiệm A, B, C, D</span>
+      </div>
+      <div class="info-item">
+        <strong>40 phút</strong>
+        <span>Tự động nộp khi hết giờ</span>
+      </div>
+      <div class="info-item">
+        <strong>Thang 10</strong>
+        <span>0.25 điểm / câu đúng</span>
+      </div>
+    </div>
+
+    <div class="guide-box">
+      <h3>📌 Hướng dẫn làm bài dành cho thí sinh:</h3>
+      <ul>
+        <li><strong>Phần 1 (Câu 1–8) Nghe hiểu:</strong> Bấm nút <em>Nghe</em> hoặc <em>Nghe chậm</em> để nghe giọng đọc tiếng Anh (có thể nghe lại nhiều lần).</li>
+        <li><strong>Phần 2 (Câu 9–12) Xem video:</strong> Bấm <em>Phát video tình huống</em> để theo dõi đoạn hội thoại trực tiếp trên trang.</li>
+        <li><strong>Phần 3–6 (Câu 13–40):</strong> Đọc kỹ 2 bài đọc hiểu, tình huống giao tiếp, ngữ pháp B1 và các câu hỏi liên môn Khoa học – Toán – Địa lý.</li>
+        <li>Theo dõi tiến độ qua <strong>Phiếu 40 câu</strong> bên cạnh (màu xanh nhạt là câu đã chọn) và bấm <strong>Nộp bài</strong> khi hoàn tất.</li>
+      </ul>
+    </div>
+
+    <div class="form-group">
+      <label for="studentNameInput">Họ và tên học sinh <span style="color:#dc2626">*</span></label>
+      <input type="text" id="studentNameInput" placeholder="Ví dụ: Lê Minh Khôi - Lớp 11A1" autocomplete="off">
+    </div>
+
+    <button class="btn btn-primary btn-start" id="startBtn">🚀 Bắt đầu làm bài</button>
+  </section>
+
+  <!-- 2. MÀN HÌNH LÀM BÀI -->
+  <section class="quiz-layout" id="quizScreen">
+    <div class="question-panel">
+      <div class="part-banner" id="partBanner">
+        <h3 id="partTitle">Phần 1: Nghe hiểu</h3>
+        <p id="partDesc">Nghe đoạn thông tin/hội thoại tiếng Anh và chọn đáp án đúng.</p>
+      </div>
+
+      <!-- Khu vực Media động (Audio / Video / Reading Passage) -->
+      <div id="mediaContainer"></div>
+
+      <div class="q-header">
+        <span class="q-number" id="questionNumber">Câu 1 / 40</span>
+        <span class="q-status-pill" id="questionStatus">Chưa chọn đáp án</span>
+      </div>
+
+      <div class="q-text" id="questionText">Đang tải câu hỏi...</div>
+
+      <div class="options-list" id="optionsList"></div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-outline" id="prevBtn">⬅️ Câu trước</button>
+        <button class="btn btn-primary" id="nextBtn">Câu tiếp ➡️</button>
+      </div>
+    </div>
+
+    <aside class="sidebar-card">
+      <div class="sidebar-header">
+        <h3>📋 Phiếu trả lời</h3>
+        <span class="progress-counter" id="answeredCount">Đã làm: 0/40</span>
+      </div>
+      <div class="legend-row">
+        <span><i class="legend-dot dot-done"></i>Đã chọn</span>
+        <span><i class="legend-dot dot-empty"></i>Chưa làm</span>
+        <span><i class="legend-dot dot-current"></i>Đang xem</span>
+      </div>
+      <div class="answer-grid" id="answerGrid"></div>
+      <button class="btn btn-success btn-submit-side" id="submitSideBtn">✅ Nộp bài</button>
+    </aside>
+  </section>
+
+  <!-- 3. MÀN HÌNH KẾT QUẢ -->
+  <section class="result-screen" id="resultScreen">
+    <div class="score-summary-card">
+      <p class="student-banner" id="resStudentInfo">Học sinh: ...</p>
+      <h2>🎉 Hoàn thành bài thi!</h2>
+      <div class="score-circle">
+        <span class="score-num" id="resScore">0.0</span>
+        <span class="score-max">điểm / 10</span>
+      </div>
+      <p id="resRemark" style="font-weight:600; color:#1e293b;"></p>
+
+      <div class="stats-row">
+        <div class="stat-box correct">
+          <span id="resCorrect">0</span>
+          Câu đúng
+        </div>
+        <div class="stat-box wrong">
+          <span id="resWrong">0</span>
+          Câu sai
+        </div>
+        <div class="stat-box blank">
+          <span id="resBlank">0</span>
+          Bỏ trống
+        </div>
+      </div>
+
+      <div class="action-toolbar">
+        <button class="btn btn-primary" id="downloadTxtBtn">📥 Tải kết quả gửi cô (.txt)</button>
+        <button class="btn btn-outline" id="copyResultBtn">📋 Sao chép kết quả</button>
+        <button class="btn btn-outline" id="printReviewBtn">🖨️ In phần chữa bài</button>
+        <button class="btn btn-outline" onclick="location.reload()">🔄 Làm lại đề</button>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <strong>Xem chi tiết đáp án & lời giải:</strong>
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all" id="filterAllBtn">Xem tất cả câu (40)</button>
+        <button class="filter-btn" data-filter="wrong_blank" id="filterWrongBtn">Xem câu sai / bỏ trống</button>
+      </div>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</main>
+
+<!-- Modal xác nhận nộp bài -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal-box">
+    <h3>⚠️ Xác nhận nộp bài</h3>
+    <p id="confirmModalMsg">Bạn vẫn còn câu chưa trả lời. Bạn có chắc chắn muốn nộp bài ngay bây giờ không?</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" id="cancelSubmitBtn">Làm tiếp</button>
+      <button class="btn btn-success" id="confirmSubmitBtn">Nộp bài ngay</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Đã sao chép kết quả!</div>
+
+<script>
+// ==================== DỮ LIỆU ĐỀ 01 · LỚP 11 · TRÌNH ĐỘ B1 (40 CÂU) ====================
+const EXAM_TITLE = "Đề 01 · Tài năng tiếng Anh lớp 11 · Trình độ B1";
+const EXAM_DURATION_SEC = 40 * 60; // 40 phút
+
+// 2 đoạn đọc hiểu cho Phần 3 (Câu 13–20)
+const READING_PASSAGES = {
+  p1: {
+    title: "Passage 1: Urban Vertical Farming",
+    text: "As the global population continues to grow, cities face increasing pressure to provide fresh and affordable food for their residents. One innovative solution is vertical farming, a method of growing crops in vertically stacked layers inside controlled indoor environments. Unlike traditional agriculture, vertical farms use hydroponic or aeroponic systems, which reduce water consumption by up to ninety percent. Moreover, because these farms are located directly within urban areas, transportation distances are shortened, resulting in lower carbon emissions and fresher produce. However, high initial setup costs and significant electricity demand for artificial LED lighting remain key challenges for widespread adoption."
+  },
+  p2: {
+    title: "Passage 2: The Psychology of Digital Minimalism",
+    text: "In recent years, many teenagers and young adults have experienced what psychologists call 'digital fatigue'—a state of mental exhaustion caused by constant notifications and endless scrolling on social media. To regain focus and improve sleep quality, a growing number of students are practicing digital minimalism. Rather than abandoning technology altogether, digital minimalists intentionally select only the online tools that add genuine value to their studies and relationships. Simple habits such as turning off non-essential alerts, keeping smartphones out of the bedroom at night, and scheduling offline hobby hours have been shown to boost academic concentration and reduce anxiety."
+  }
+};
+
+// Video tình huống VOA Learning English cho Phần 2 (Câu 9–12)
+const VOA_VIDEO_DATA = {
+  source: "VOA Learning English · Situational Video (CEFR B1 · Career & University)",
+  title: "Preparing for a Student Exchange Interview",
+  scenes: [
+    { speaker: "Advisor", avatar: "👩‍🏫", line: "Good morning, Daniel. Have a seat. I've reviewed your application for the semester exchange program in Melbourne." },
+    { speaker: "Daniel", avatar: "🧑‍🎓", line: "Thank you, Ms. Carter. I'm really excited about the opportunity to study environmental science there, though I'm a bit nervous about the interview." },
+    { speaker: "Advisor", avatar: "👩‍🏫", line: "That's completely normal. The committee mainly wants to see how adaptable you are and how you plan to share your cultural experience when you return." },
+    { speaker: "Daniel", avatar: "🧑‍🎓", line: "I've already drafted a proposal to start a campus sustainability club next fall. I'll make sure to highlight that!" }
+  ]
+};
+
+// Ngân hàng 40 câu hỏi chuẩn trình độ B1 (Lớp 11)
+const QUESTIONS = [
+  // ===== PHẦN 1: NGHE HIỂU (Câu 1–8) · British Council – CEFR B1 =====
+  {
+    id: 1, part: 1,
+    audioSource: "British Council · Listening CEFR B1 (Track 01)",
+    audioScript: "Attention all passengers on Flight BA 412 to Edinburgh. Due to heavy fog at the destination airport, departure has been delayed by forty-five minutes. Please remain near Gate 14 for further updates.",
+    question: "Why has Flight BA 412 been delayed?",
+    options: [
+      "Because of a technical issue with the aircraft",
+      "Because of heavy fog at the destination airport",
+      "Because Gate 14 is currently closed",
+      "Because the crew has not arrived yet"
+    ],
+    answer: 1,
+    explanation: "Thông báo nêu rõ: 'Due to heavy fog at the destination airport, departure has been delayed by forty-five minutes.' (Do sương mù dày đặc tại sân bay đến) → Đáp án B."
+  },
+  {
+    id: 2, part: 1,
+    audioSource: "British Council · Listening CEFR B1 (Track 02)",
+    audioScript: "I used to commute to the city centre by car every day, which took over an hour in rush-hour traffic. Last month, I switched to the new express train, and now my journey takes just twenty-five minutes.",
+    question: "How long does the speaker's commute take now?",
+    options: ["Over an hour", "Forty minutes", "Twenty-five minutes", "Fifteen minutes"],
+    answer: 2,
+    explanation: "Người nói chuyển sang đi tàu tốc hành và thời gian di chuyển hiện tại là 'just twenty-five minutes' (chỉ 25 phút) → Đáp án C."
+  },
+  {
+    id: 3, part: 1,
+    audioSource: "British Council · Listening CEFR B1 (Track 03)",
+    audioScript: "Welcome to the City Science Museum. Before entering the main exhibition hall, please leave all large backpacks in the free lockers located next to the ticket desk.",
+    question: "Where should visitors put their large backpacks?",
+    options: [
+      "Inside the main exhibition hall",
+      "At the souvenir shop",
+      "In the free lockers next to the ticket desk",
+      "Outside the museum entrance"
+    ],
+    answer: 2,
+    explanation: "Hướng dẫn yêu cầu: 'leave all large backpacks in the free lockers located next to the ticket desk.' (Để ba lô lớn vào tủ khóa miễn phí cạnh quầy vé) → Đáp án C."
+  },
+  {
+    id: 4, part: 1,
+    audioSource: "British Council · Listening CEFR B1 (Track 04)",
+    audioScript: "Although the documentary about deep-sea exploration had stunning underwater photography, I felt the narration was a bit too slow for a general audience.",
+    question: "What did the speaker dislike about the documentary?",
+    options: [
+      "The underwater photography",
+      "The background music",
+      "The slow pace of the narration",
+      "The length of the film"
+    ],
+    answer: 2,
+    explanation: "Người nói khen hình ảnh đẹp nhưng nhận xét: 'the narration was a bit too slow' (lời dẫn chuyện hơi chậm) → Đáp án C."
+  },
+  {
+    id: 5, part: 1,
+    audioSource: "British Council · Listening CEFR B1 (Track 05)",
+    audioScript: "Hi Sarah, it's Mark calling. Our photography workshop scheduled for Thursday evening has been moved to Saturday afternoon at 2 PM because the studio is being repainted.",
+    question: "When will the photography workshop take place?",
+    options: [
+      "Thursday evening",
+      "Friday afternoon",
+      "Saturday afternoon at 2 PM",
+      "Sunday morning at 10 AM"
+    ],
+    answer: 2,
+    explanation: "Buổi workshop được dời sang 'Saturday afternoon at 2 PM' (Chiều thứ Bảy lúc 2 giờ) → Đáp án C."
+  },
+  {
+    id: 6, part: 1,
+    audioSource: "British Council · Listening CEFR B1 (Track 06)",
+    audioScript: "Many teenagers believe that listening to loud music helps them concentrate while revising for exams. However, recent studies suggest that instrumental music at a low volume is far more effective for memory retention.",
+    question: "According to recent studies, what kind of music helps best with memory retention?",
+    options: [
+      "Loud pop music with lyrics",
+      "Instrumental music at a low volume",
+      "Fast electronic dance music",
+      "No sound in complete silence"
+    ],
+    answer: 1,
+    explanation: "Nghiên cứu chỉ ra: 'instrumental music at a low volume is far more effective for memory retention' (nhạc không lời ở âm lượng nhỏ) → Đáp án B."
+  },
+  {
+    id: 7, part: 1,
+    audioSource: "British Council · Listening CEFR B1 (Track 07)",
+    audioScript: "To apply for the summer volunteer camp, students must submit their online form along with a short recommendation letter from a teacher before May fifteenth.",
+    question: "What must students submit together with their online application form?",
+    options: [
+      "A copy of their birth certificate",
+      "A recommendation letter from a teacher",
+      "A medical health report",
+      "A recorded video presentation"
+    ],
+    answer: 1,
+    explanation: "Hồ sơ yêu cầu nộp kèm 'a short recommendation letter from a teacher' (thư giới thiệu ngắn của giáo viên) → Đáp án B."
+  },
+  {
+    id: 8, part: 1,
+    audioSource: "British Council · Listening CEFR B1 (Track 08)",
+    audioScript: "I've been learning Spanish for two years now. Reading articles is fairly easy for me, yet I still struggle to understand native speakers when they talk quickly in everyday conversations.",
+    question: "What does the speaker still find difficult in Spanish?",
+    options: [
+      "Writing formal emails",
+      "Reading online articles",
+      "Understanding fast native speakers",
+      "Remembering basic grammar rules"
+    ],
+    answer: 2,
+    explanation: "Người nói chia sẻ: 'I still struggle to understand native speakers when they talk quickly' (vẫn gặp khó khăn khi nghe người bản xứ nói nhanh) → Đáp án C."
+  },
+
+  // ===== PHẦN 2: XEM VIDEO TÌNH HUỐNG (Câu 9–12) · VOA Learning English =====
+  {
+    id: 9, part: 2,
+    question: "What program has Daniel applied for?",
+    options: [
+      "A summer internship at a local bank",
+      "A semester exchange program in Melbourne",
+      "A part-time job in the university library",
+      "An international sports competition"
+    ],
+    answer: 1,
+    explanation: "Cô cố vấn nói: 'I've reviewed your application for the semester exchange program in Melbourne.' → Đáp án B."
+  },
+  {
+    id: 10, part: 2,
+    question: "Which subject is Daniel excited to study in Melbourne?",
+    options: ["Computer engineering", "Environmental science", "International business", "Modern literature"],
+    answer: 1,
+    explanation: "Daniel chia sẻ: 'I'm really excited about the opportunity to study environmental science there' (Khoa học môi trường) → Đáp án B."
+  },
+  {
+    id: 11, part: 2,
+    question: "According to Ms. Carter, what does the interview committee mainly want to see?",
+    options: [
+      "Daniel's high school math grades",
+      "How adaptable he is and how he plans to share his cultural experience",
+      "Whether he can speak three foreign languages",
+      "His financial budget for living abroad"
+    ],
+    answer: 1,
+    explanation: "Cô Carter giải thích: 'The committee mainly wants to see how adaptable you are and how you plan to share your cultural experience when you return.' → Đáp án B."
+  },
+  {
+    id: 12, part: 2,
+    question: "What proposal has Daniel already drafted for next fall?",
+    options: [
+      "To organize a charity music concert",
+      "To publish a student travel magazine",
+      "To start a campus sustainability club",
+      "To build a new dormitory garden"
+    ],
+    answer: 2,
+    explanation: "Daniel nói: 'I've already drafted a proposal to start a campus sustainability club next fall.' (Thành lập câu lạc bộ phát triển bền vững trong trường) → Đáp án C."
+  },
+
+  // ===== PHẦN 3: ĐỌC HIỂU (Câu 13–20 · 2 đoạn văn B1) =====
+  {
+    id: 13, part: 3, passageKey: "p1",
+    question: "How are crops grown in vertical farms?",
+    options: [
+      "In wide open fields outside the city",
+      "In vertically stacked layers inside controlled indoor environments",
+      "Underneath natural forest trees",
+      "On floating platforms in rivers"
+    ],
+    answer: 1,
+    explanation: "Đoạn 1 nêu rõ: 'growing crops in vertically stacked layers inside controlled indoor environments.' → Đáp án B."
+  },
+  {
+    id: 14, part: 3, passageKey: "p1",
+    question: "How much water can hydroponic or aeroponic systems save compared to traditional farming?",
+    options: ["Up to 30 percent", "Up to 50 percent", "Up to 75 percent", "Up to 90 percent"],
+    answer: 3,
+    explanation: "Trong bài đọc: 'reduce water consumption by up to ninety percent.' (Giảm lượng nước tiêu thụ tới 90%) → Đáp án D."
+  },
+  {
+    id: 15, part: 3, passageKey: "p1",
+    question: "What is one environmental benefit of locating vertical farms inside urban areas?",
+    options: [
+      "Shorter transportation distances lead to lower carbon emissions",
+      "They require no electricity at all",
+      "They completely replace all rural farms",
+      "They increase rainfall in big cities"
+    ],
+    answer: 0,
+    explanation: "Bài viết giải thích: 'transportation distances are shortened, resulting in lower carbon emissions and fresher produce.' → Đáp án A."
+  },
+  {
+    id: 16, part: 3, passageKey: "p1",
+    question: "What are the main challenges preventing widespread adoption of vertical farming?",
+    options: [
+      "Lack of seeds and poor crop quality",
+      "High initial setup costs and electricity demand for LED lighting",
+      "Too much natural sunlight and water flooding",
+      "Shortage of urban consumers"
+    ],
+    answer: 1,
+    explanation: "Câu cuối đoạn 1: 'high initial setup costs and significant electricity demand for artificial LED lighting remain key challenges' → Đáp án B."
+  },
+  {
+    id: 17, part: 3, passageKey: "p2",
+    question: "What causes 'digital fatigue' according to the passage?",
+    options: [
+      "Reading too many printed textbooks",
+      "Constant notifications and endless scrolling on social media",
+      "Playing outdoor sports every afternoon",
+      "Attending long face-to-face lectures"
+    ],
+    answer: 1,
+    explanation: "Đoạn 2 định nghĩa: 'a state of mental exhaustion caused by constant notifications and endless scrolling on social media.' → Đáp án B."
+  },
+  {
+    id: 18, part: 3, passageKey: "p2",
+    question: "How do digital minimalists approach technology?",
+    options: [
+      "They stop using all electronic devices permanently",
+      "They only use tools that bring genuine value to their studies and relationships",
+      "They spend at least eight hours daily on social networks",
+      "They replace all school classes with online videos"
+    ],
+    answer: 1,
+    explanation: "Bài đọc nêu: 'intentionally select only the online tools that add genuine value to their studies and relationships.' → Đáp án B."
+  },
+  {
+    id: 19, part: 3, passageKey: "p2",
+    question: "Which of the following is mentioned as a helpful habit of digital minimalism?",
+    options: [
+      "Checking messages right before falling asleep",
+      "Keeping smartphones out of the bedroom at night",
+      "Turning on alerts for every mobile app",
+      "Studying with multiple social media tabs open"
+    ],
+    answer: 1,
+    explanation: "Các thói quen tốt được liệt kê gồm: 'keeping smartphones out of the bedroom at night' (để điện thoại ngoài phòng ngủ vào ban đêm) → Đáp án B."
+  },
+  {
+    id: 20, part: 3, passageKey: "p2",
+    question: "What positive effects do offline hobby hours and fewer alerts have on students?",
+    options: [
+      "They boost academic concentration and reduce anxiety",
+      "They make smartphones charge faster",
+      "They eliminate the need for homework",
+      "They increase social media followers"
+    ],
+    answer: 0,
+    explanation: "Câu cuối đoạn 2: 'have been shown to boost academic concentration and reduce anxiety.' → Đáp án A."
+  },
+
+  // ===== PHẦN 4: GIAO TIẾP TÌNH HUỐNG (Câu 21–24) =====
+  {
+    id: 21, part: 4,
+    question: "Minh: 'Do you mind if I open the window? It's rather stuffy in here.' — Lan: '____________'",
+    options: [
+      "Yes, I do. Go ahead.",
+      "Not at all. Feel free to open it.",
+      "Never mind. I closed it already.",
+      "I'm afraid I'm not good at windows."
+    ],
+    answer: 1,
+    explanation: "Với câu hỏi xin phép 'Do you mind if...?' (Bạn có phiền không nếu...?), đồng ý một cách lịch sự ta dùng 'Not at all.' (Không phiền chút nào) → Đáp án B."
+  },
+  {
+    id: 22, part: 4,
+    question: "Huy: 'I've just been awarded a full scholarship to study in Singapore!' — Trang: '____________'",
+    options: [
+      "What a pity! Better luck next time.",
+      "That's incredible news! Congratulations!",
+      "You shouldn't have done that.",
+      "I couldn't agree less with you."
+    ],
+    answer: 1,
+    explanation: "Khi bạn báo tin vui giành học bổng toàn phần, lời chúc mừng tự nhiên nhất là 'That's incredible news! Congratulations!' → Đáp án B."
+  },
+  {
+    id: 23, part: 4,
+    question: "Customer: 'Excuse me, could you tell me where I can find the organic skincare section?' — Staff: '____________'",
+    options: [
+      "It's on the second floor, right next to the pharmacy.",
+      "Yes, I think organic products are quite expensive.",
+      "You're welcome. Please come again soon.",
+      "I'm sorry, I don't use skincare products."
+    ],
+    answer: 0,
+    explanation: "Khách hỏi vị trí gian hàng trong siêu thị/cửa hàng → Nhân viên chỉ dẫn vị trí cụ thể: 'It's on the second floor, right next to the pharmacy.' → Đáp án A."
+  },
+  {
+    id: 24, part: 4,
+    question: "Anna: 'In my opinion, schools should replace printed textbooks with tablets.' — Nam: '____________ Printed books are much easier on the eyes.'",
+    options: [
+      "I completely agree with your point.",
+      "You can say that again.",
+      "I see your point, but I'm not sure I agree.",
+      "That's exactly what I was thinking."
+    ],
+    answer: 2,
+    explanation: "Vế sau Nam đưa ra quan điểm trái ngược ('Sách in dễ chịu cho mắt hơn nhiều'), nên cách phản hồi lịch sự để bày tỏ sự không đồng tình ở trình độ B1 là 'I see your point, but I'm not sure I agree.' → Đáp án C."
+  },
+
+  // ===== PHẦN 5: NGỮ PHÁP B1 (Câu 25–32) =====
+  {
+    id: 25, part: 5,
+    question: "If she _______ more time yesterday, she would have finished the entire research paper.",
+    options: ["has", "had", "had had", "would have"],
+    answer: 2,
+    explanation: "Câu điều kiện loại 3 diễn tả giả thiết trái với quá khứ ('yesterday'): If + S + had + V3/ed ('had had'), S + would have + V3/ed → Đáp án C."
+  },
+  {
+    id: 26, part: 5,
+    question: "The scientist _______ discovered this renewable energy source won an international prize last year.",
+    options: ["which", "whom", "whose", "who"],
+    answer: 3,
+    explanation: "Đại từ quan hệ thay thế cho danh từ chỉ người 'The scientist' và làm chủ ngữ cho động từ 'discovered' là 'who' → Đáp án D."
+  },
+  {
+    id: 27, part: 5,
+    question: "By the time we arrived at the conference hall, the keynote speaker _______ his presentation.",
+    options: ["already starts", "has already started", "had already started", "will already start"],
+    answer: 2,
+    explanation: "Hành động diễn ra trước một mốc/hành động khác trong quá khứ ('arrived') chia ở thì Quá khứ hoàn thành: 'had already started' → Đáp án C."
+  },
+  {
+    id: 28, part: 5,
+    question: "Students are strongly advised to avoid _______ personal passwords on public computers.",
+    options: ["save", "saving", "to save", "saved"],
+    answer: 1,
+    explanation: "Sau động từ 'avoid' luôn dùng danh động từ (V-ing): 'avoid saving' → Đáp án B."
+  },
+  {
+    id: 29, part: 5,
+    question: "_______ the heavy rain, the outdoor charity concert went ahead as planned.",
+    options: ["Although", "Because of", "Despite", "However"],
+    answer: 2,
+    explanation: "Sau chỗ trống là cụm danh từ ('the heavy rain') và hai vế mang nghĩa tương phản nên dùng giới từ 'Despite' (= In spite of) → Đáp án C."
+  },
+  {
+    id: 30, part: 5,
+    question: "A new solar power plant _______ in our province next year to reduce fossil fuel use.",
+    options: ["will build", "will be built", "is building", "has built"],
+    answer: 1,
+    explanation: "Chủ ngữ 'A new solar power plant' (nhà máy điện mặt trời) chịu tác động của hành động xây dựng ở tương lai ('next year') → Bị động thì tương lai đơn: 'will be built' → Đáp án B."
+  },
+  {
+    id: 31, part: 5,
+    question: "Neither the teacher nor the students _______ aware of the sudden schedule change.",
+    options: ["was", "were", "has been", "is"],
+    answer: 1,
+    explanation: "Với cấu trúc 'Neither A nor B', động từ chia theo chủ ngữ gần nhất B ('the students' - số nhiều) nên dùng 'were' → Đáp án B."
+  },
+  {
+    id: 32, part: 5,
+    question: "He asked me _______ I had ever participated in an English debate competition.",
+    options: ["whether", "what", "which", "whose"],
+    answer: 0,
+    explanation: "Câu tường thuật dạng câu hỏi Yes/No sử dụng 'if' hoặc 'whether' ('He asked me whether I had ever...') → Đáp án A."
+  },
+
+  // ===== PHẦN 6: KIẾN THỨC LIÊN MÔN: TOÁN, KHOA HỌC, ĐỊA LÝ (Câu 33–40) =====
+  {
+    id: 33, part: 6,
+    question: "[Maths] If 3x - 7 = 20, what is the value of x?",
+    options: ["7", "8", "9", "10"],
+    answer: 2,
+    explanation: "Toán học: 3x - 7 = 20 ⇔ 3x = 27 ⇔ x = 9 → Đáp án C."
+  },
+  {
+    id: 34, part: 6,
+    question: "[Maths] A rectangle has a perimeter of 36 cm and a width of 7 cm. What is its length?",
+    options: ["11 cm", "14 cm", "22 cm", "29 cm"],
+    answer: 0,
+    explanation: "Chu vi hình chữ nhật P = 2 × (dài + rộng) = 36 cm ⇒ dài + rộng = 18 cm ⇒ chiều dài = 18 - 7 = 11 cm → Đáp án A."
+  },
+  {
+    id: 35, part: 6,
+    question: "[Maths] A jacket originally costs $80. During a sale, its price is reduced by 25%. What is the sale price?",
+    options: ["$55", "$60", "$65", "$75"],
+    answer: 1,
+    explanation: "Giảm giá 25% của $80 là 0.25 × 80 = $20 ⇒ Giá sau giảm = 80 - 20 = $60 → Đáp án B."
+  },
+  {
+    id: 36, part: 6,
+    question: "[Science] Which gas do green plants absorb from the atmosphere during photosynthesis?",
+    options: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"],
+    answer: 2,
+    explanation: "Sinh học: Trong quá trình quang hợp (photosynthesis), cây xanh hấp thụ khí Carbon dioxide (CO₂) và thải ra khí Oxygen (O₂) → Đáp án C."
+  },
+  {
+    id: 37, part: 6,
+    question: "[Science] Which of the following is a renewable source of energy?",
+    options: ["Coal", "Natural gas", "Petroleum", "Wind power"],
+    answer: 3,
+    explanation: "Khoa học môi trường: Năng lượng gió (Wind power) là nguồn năng lượng tái tạo; than đá, khí tự nhiên và dầu mỏ là nhiên liệu hóa thạch không tái tạo → Đáp án D."
+  },
+  {
+    id: 38, part: 6,
+    question: "[Science] In the human circulatory system, which blood vessels carry oxygen-rich blood away from the heart?",
+    options: ["Veins", "Arteries", "Capillaries", "Bronchi"],
+    answer: 1,
+    explanation: "Sinh học người: Động mạch (Arteries) dẫn máu giàu oxy đi từ tim tới các cơ quan trong cơ thể → Đáp án B."
+  },
+  {
+    id: 39, part: 6,
+    question: "[Geography] Which imaginary line divides the Earth into the Northern Hemisphere and the Southern Hemisphere?",
+    options: ["The Prime Meridian", "The Equator", "The Tropic of Cancer", "The Arctic Circle"],
+    answer: 1,
+    explanation: "Địa lý: Đường Xích đạo (The Equator) chia Trái Đất thành Bắc bán cầu và Nam bán cầu → Đáp án B."
+  },
+  {
+    id: 40, part: 6,
+    question: "[Geography] Which river is the longest river in Southeast Asia and flows through Vietnam into the East Sea?",
+    options: ["The Red River", "The Mekong River", "The Chao Phraya River", "The Salween River"],
+    answer: 1,
+    explanation: "Địa lý Đông Nam Á: Sông Mê Kông (The Mekong River) là con sông dài nhất Đông Nam Á, chảy qua Việt Nam đổ ra Biển Đông → Đáp án B."
+  }
+];
+
+const PART_INFO = {
+  1: { title: "Phần 1 (Câu 1–8): Nghe hiểu · British Council CEFR B1", desc: "Bấm nút Nghe hoặc Nghe chậm để nghe thông báo/đoạn hội thoại tiếng Anh và chọn đáp án đúng." },
+  2: { title: "Phần 2 (Câu 9–12): Xem video tình huống · VOA Learning English", desc: "Xem đoạn video hội thoại bên dưới và trả lời các câu hỏi từ câu 9 đến câu 12." },
+  3: { title: "Phần 3 (Câu 13–20): Đọc hiểu (CEFR B1)", desc: "Đọc kỹ văn bản tiếng Anh bên dưới và chọn phương án trả lời chính xác nhất." },
+  4: { title: "Phần 4 (Câu 21–24): Giao tiếp tình huống", desc: "Chọn lời đáp tự nhiên, chuẩn ngữ cảnh giao tiếp tiếng Anh trung cấp." },
+  5: { title: "Phần 5 (Câu 25–32): Ngữ pháp tiếng Anh B1", desc: "Chọn cấu trúc ngữ pháp hoặc từ loại phù hợp nhất để hoàn thành câu." },
+  6: { title: "Phần 6 (Câu 33–40): Kiến thức liên môn (Toán, Khoa học, Địa lý)", desc: "Vận dụng tiếng Anh học thuật để giải các câu hỏi Toán, Khoa học và Địa lý." }
+};
+
+// ==================== TRẠNG THÁI ỨNG DỤNG ====================
+let studentName = "";
+let currentIdx = 0;
+let userAnswers = new Array(QUESTIONS.length).fill(null);
+let remainingSec = EXAM_DURATION_SEC;
+let timerInterval = null;
+let isSubmitted = false;
+
+// Audio & Video state
+let audioProgressTimer = null;
+let videoSceneTimer = null;
+let isVideoPlaying = false;
+
+// ==================== DOM ELEMENTS ====================
+const startScreen = document.getElementById("startScreen");
+const quizScreen = document.getElementById("quizScreen");
+const resultScreen = document.getElementById("resultScreen");
+const timerBox = document.getElementById("timerBox");
+const timerDisplay = document.getElementById("timerDisplay");
+const headerSubtitle = document.getElementById("headerSubtitle");
+
+// ==================== KHỞI TẠO PHIẾU TRẢ LỜI ====================
+function buildAnswerGrid() {
+  const grid = document.getElementById("answerGrid");
+  grid.innerHTML = "";
+  QUESTIONS.forEach((q, idx) => {
+    const cell = document.createElement("button");
+    cell.type = "button";
+    cell.className = "q-cell";
+    cell.textContent = q.id;
+    cell.title = `Chuyển tới câu ${q.id}`;
+    cell.addEventListener("click", () => {
+      stopAllMedia();
+      currentIdx = idx;
+      renderQuestion();
+    });
+    grid.appendChild(cell);
+  });
+}
+
+function updateAnswerGrid() {
+  const cells = document.querySelectorAll(".q-cell");
+  let answered = 0;
+  cells.forEach((cell, idx) => {
+    cell.classList.toggle("answered", userAnswers[idx] !== null);
+    cell.classList.toggle("current", idx === currentIdx);
+    if (userAnswers[idx] !== null) answered++;
+  });
+  document.getElementById("answeredCount").textContent = `Đã làm: ${answered}/40`;
+}
+
+// ==================== WEB SPEECH API (AUDIO & VIDEO) ====================
+function getEnglishVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const voices = window.speechSynthesis.getVoices();
+  return (
+    voices.find(v => v.lang.includes("en-GB") && v.name.includes("Female")) ||
+    voices.find(v => v.lang.includes("en-GB")) ||
+    voices.find(v => v.lang.includes("en-US")) ||
+    voices.find(v => v.lang.startsWith("en")) ||
+    null
+  );
+}
+
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.onvoiceschanged = () => getEnglishVoice();
+}
+
+function stopAllMedia() {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+  clearInterval(audioProgressTimer);
+  clearTimeout(videoSceneTimer);
+  isVideoPlaying = false;
+
+  const fill = document.getElementById("audioProgressFill");
+  const status = document.getElementById("audioStatus");
+  if (fill) fill.style.width = "0%";
+  if (status) status.textContent = "Sẵn sàng";
+}
+
+function playQuestionAudio(script, rate = 1.0) {
+  stopAllMedia();
+  if (!("speechSynthesis" in window)) {
+    showToast("Trình duyệt của bạn chưa hỗ trợ giọng đọc tự động.");
+    return;
+  }
+
+  const utter = new SpeechSynthesisUtterance(script);
+  const voice = getEnglishVoice();
+  if (voice) utter.voice = voice;
+  utter.lang = "en-GB";
+  utter.rate = rate;
+  utter.pitch = 1.02;
+
+  const fill = document.getElementById("audioProgressFill");
+  const status = document.getElementById("audioStatus");
+  const estDurationMs = Math.max(3000, (script.length / (15 * rate)) * 1000);
+  const startTime = Date.now();
+
+  if (status) status.textContent = rate < 1 ? "Đang đọc chậm..." : "Đang phát...";
+
+  audioProgressTimer = setInterval(() => {
+    const pct = Math.min(96, ((Date.now() - startTime) / estDurationMs) * 100);
+    if (fill) fill.style.width = pct + "%";
+  }, 100);
+
+  utter.onend = () => {
+    clearInterval(audioProgressTimer);
+    if (fill) fill.style.width = "100%";
+    if (status) status.textContent = "Đã phát xong";
+  };
+
+  utter.onerror = () => {
+    clearInterval(audioProgressTimer);
+    if (status) status.textContent = "Đã dừng";
+  };
+
+  window.speechSynthesis.speak(utter);
+}
+
+// Phát video tình huống VOA (đồng bộ hoạt cảnh + phụ đề + giọng đọc)
+function playVoaVideo(startSceneIdx = 0) {
+  stopAllMedia();
+  isVideoPlaying = true;
+  runVideoScene(startSceneIdx);
+}
+
+function runVideoScene(sceneIdx) {
+  if (!isVideoPlaying || sceneIdx >= VOA_VIDEO_DATA.scenes.length) {
+    isVideoPlaying = false;
+    const sub = document.getElementById("videoSubtitle");
+    const c1 = document.getElementById("charAdvisor");
+    const c2 = document.getElementById("charDaniel");
+    if (c1) c1.classList.remove("speaking");
+    if (c2) c2.classList.remove("speaking");
+    if (sub) sub.textContent = "🎬 Kết thúc đoạn hội thoại. Bấm 'Phát video tình huống' nếu muốn xem lại.";
+    return;
+  }
+
+  const scene = VOA_VIDEO_DATA.scenes[sceneIdx];
+  const sub = document.getElementById("videoSubtitle");
+  const c1 = document.getElementById("charAdvisor");
+  const c2 = document.getElementById("charDaniel");
+
+  if (c1) c1.classList.toggle("speaking", scene.speaker === "Advisor");
+  if (c2) c2.classList.toggle("speaking", scene.speaker === "Daniel");
+  if (sub) sub.innerHTML = `<strong>${scene.speaker}:</strong> &nbsp;"${scene.line}"`;
+
+  if ("speechSynthesis" in window) {
+    const utter = new SpeechSynthesisUtterance(scene.line);
+    const voice = getEnglishVoice();
+    if (voice) utter.voice = voice;
+    utter.lang = "en-US";
+    utter.rate = 0.98;
+    utter.pitch = scene.speaker === "Advisor" ? 1.15 : 0.95;
+
+    utter.onend = () => {
+      if (isVideoPlaying) {
+        videoSceneTimer = setTimeout(() => runVideoScene(sceneIdx + 1), 450);
+      }
+    };
+    utter.onerror = () => {
+      if (isVideoPlaying) {
+        videoSceneTimer = setTimeout(() => runVideoScene(sceneIdx + 1), 2500);
+      }
+    };
+    window.speechSynthesis.speak(utter);
+  } else {
+    videoSceneTimer = setTimeout(() => runVideoScene(sceneIdx + 1), 3500);
+  }
+}
+
+// ==================== HIỂN THỊ CÂU HỎI ====================
+function renderQuestion() {
+  const q = QUESTIONS[currentIdx];
+  const part = PART_INFO[q.part];
+
+  document.getElementById("partTitle").textContent = part.title;
+  document.getElementById("partDesc").textContent = part.desc;
+  document.getElementById("questionNumber").textContent = `Câu ${q.id} / ${QUESTIONS.length}`;
+
+  const statusPill = document.getElementById("questionStatus");
+  if (userAnswers[currentIdx] !== null) {
+    statusPill.textContent = `Đã chọn: ${["A", "B", "C", "D"][userAnswers[currentIdx]]}`;
+    statusPill.classList.add("answered");
+  } else {
+    statusPill.textContent = "Chưa chọn đáp án";
+    statusPill.classList.remove("answered");
+  }
+
+  // Render Media tùy theo Phần 1, 2 hoặc 3
+  const mediaContainer = document.getElementById("mediaContainer");
+  if (q.part === 1) {
+    mediaContainer.innerHTML = `
+      <div class="media-card">
+        <span class="media-source-tag">🎧 ${q.audioSource}</span>
+        <div class="audio-controls">
+          <button type="button" class="btn-audio active" onclick="playQuestionAudio(QUESTIONS[${currentIdx}].audioScript, 1.0)">▶️ Nghe</button>
+          <button type="button" class="btn-audio" onclick="playQuestionAudio(QUESTIONS[${currentIdx}].audioScript, 0.75)">🐢 Nghe chậm</button>
+          <button type="button" class="btn-audio stop" onclick="stopAllMedia()">⏹️ Dừng</button>
+        </div>
+        <div class="audio-bar-wrap">
+          <span style="font-size:0.85rem;">🔊</span>
+          <div class="audio-progress"><div class="audio-progress-fill" id="audioProgressFill"></div></div>
+          <span class="audio-status" id="audioStatus">Sẵn sàng</span>
+        </div>
+      </div>
+    `;
+  } else if (q.part === 2) {
+    mediaContainer.innerHTML = `
+      <div class="media-card">
+        <span class="media-source-tag">🎬 ${VOA_VIDEO_DATA.source}</span>
+        <div class="video-stage">
+          <div class="video-screen">
+            <div class="video-header-overlay">
+              <span class="voa-badge">VOA LEARNING ENGLISH · ${VOA_VIDEO_DATA.title}</span>
+              <span class="voa-badge">🎓 Academic Advising Office</span>
+            </div>
+            <div class="scene-characters">
+              <div class="char-box" id="charAdvisor">
+                <div class="char-avatar">👩‍🏫</div>
+                <div class="char-name">Ms. Carter (Advisor)</div>
+              </div>
+              <div style="font-size:2rem;">🌏📋🌱</div>
+              <div class="char-box" id="charDaniel">
+                <div class="char-avatar">🧑‍🎓</div>
+                <div class="char-name">Daniel (Grade 11 Student)</div>
+              </div>
+            </div>
+            <div class="subtitle-bar" id="videoSubtitle">Bấm "Phát video tình huống" để xem và nghe hội thoại</div>
+          </div>
+          <div class="video-controls-bar">
+            <button type="button" class="btn-video" onclick="playVoaVideo(0)">▶️ Phát video tình huống</button>
+            <button type="button" class="btn-video secondary" onclick="stopAllMedia()">⏹️ Dừng video</button>
+            <span style="font-size:0.8rem; color:#cbd5e1; margin-left:auto;">Dùng chung cho Câu 9–12</span>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (q.part === 3 && q.passageKey) {
+    const passage = READING_PASSAGES[q.passageKey];
+    mediaContainer.innerHTML = `
+      <div class="media-card">
+        <span class="media-source-tag">📖 Bài đọc hiểu · Dùng cho ${q.passageKey === "p1" ? "Câu 13–16" : "Câu 17–20"}</span>
+        <div class="reading-box">
+          <h4>${passage.title}</h4>
+          <p>${passage.text}</p>
+        </div>
+      </div>
+    `;
+  } else {
+    mediaContainer.innerHTML = "";
+  }
+
+  // Render Câu hỏi và 4 lựa chọn
+  document.getElementById("questionText").textContent = `${q.id}. ${q.question}`;
+  const optionsList = document.getElementById("optionsList");
+  optionsList.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  q.options.forEach((optText, optIdx) => {
+    const item = document.createElement("div");
+    item.className = "option-item" + (userAnswers[currentIdx] === optIdx ? " selected" : "");
+    item.innerHTML = `
+      <span class="option-letter">${letters[optIdx]}</span>
+      <span class="option-label">${optText}</span>
+    `;
+    item.addEventListener("click", () => {
+      userAnswers[currentIdx] = optIdx;
+      renderQuestion();
+      updateAnswerGrid();
+    });
+    optionsList.appendChild(item);
+  });
+
+  // Trạng thái nút Câu trước / Câu tiếp
+  document.getElementById("prevBtn").disabled = currentIdx === 0;
+  document.getElementById("prevBtn").style.opacity = currentIdx === 0 ? "0.5" : "1";
+  document.getElementById("nextBtn").textContent = currentIdx === QUESTIONS.length - 1 ? "Hoàn tất ✅" : "Câu tiếp ➡️";
+
+  updateAnswerGrid();
+}
+
+// ==================== ĐỒNG HỒ ĐẾM NGƯỢC ====================
+function startTimer() {
+  timerBox.style.display = "flex";
+  updateTimerUI();
+  timerInterval = setInterval(() => {
+    remainingSec--;
+    updateTimerUI();
+    if (remainingSec <= 0) {
+      clearInterval(timerInterval);
+      showToast("⏰ Đã hết thời gian làm bài! Hệ thống tự động nộp bài.");
+      finishExam();
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const mins = Math.floor(Math.max(0, remainingSec) / 60);
+  const secs = Math.max(0, remainingSec) % 60;
+  timerDisplay.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  if (remainingSec <= 300) {
+    timerBox.classList.add("warning");
+  }
+}
+
+// ==================== BẮT ĐẦU & NỘP BÀI ====================
+document.getElementById("startBtn").addEventListener("click", () => {
+  const input = document.getElementById("studentNameInput").value.trim();
+  if (!input) {
+    alert("Vui lòng nhập Họ và tên học sinh trước khi bắt đầu làm bài!");
+    document.getElementById("studentNameInput").focus();
+    return;
+  }
+  studentName = input;
+  headerSubtitle.textContent = `Thí sinh: ${studentName} · 40 câu trắc nghiệm`;
+  startScreen.style.display = "none";
+  quizScreen.style.display = "grid";
+  buildAnswerGrid();
+  renderQuestion();
+  startTimer();
+});
+
+document.getElementById("prevBtn").addEventListener("click", () => {
+  if (currentIdx > 0) {
+    stopAllMedia();
+    currentIdx--;
+    renderQuestion();
+  }
+});
+
+document.getElementById("nextBtn").addEventListener("click", () => {
+  if (currentIdx < QUESTIONS.length - 1) {
+    stopAllMedia();
+    currentIdx++;
+    renderQuestion();
+  } else {
+    requestSubmit();
+  }
+});
+
+document.getElementById("submitSideBtn").addEventListener("click", requestSubmit);
+
+function requestSubmit() {
+  const blankCount = userAnswers.filter(a => a === null).length;
+  const msgEl = document.getElementById("confirmModalMsg");
+  if (blankCount > 0) {
+    msgEl.innerHTML = `Bạn vẫn còn <strong>${blankCount} câu</strong> chưa chọn đáp án. Bạn có chắc chắn muốn nộp bài ngay bây giờ không?`;
+  } else {
+    msgEl.innerHTML = `Bạn đã hoàn thành đầy đủ <strong>40/40 câu</strong>. Bạn muốn nộp bài và xem kết quả ngay chứ?`;
+  }
+  document.getElementById("confirmModal").style.display = "flex";
+}
+
+document.getElementById("cancelSubmitBtn").addEventListener("click", () => {
+  document.getElementById("confirmModal").style.display = "none";
+});
+
+document.getElementById("confirmSubmitBtn").addEventListener("click", () => {
+  document.getElementById("confirmModal").style.display = "none";
+  finishExam();
+});
+
+// ==================== CHẤM ĐIỂM & HIỂN THỊ KẾT QUẢ ====================
+let examSummaryText = "";
+
+function finishExam() {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  clearInterval(timerInterval);
+  stopAllMedia();
+
+  quizScreen.style.display = "none";
+  timerBox.style.display = "none";
+  resultScreen.style.display = "block";
+
+  let correct = 0;
+  let wrong = 0;
+  let blank = 0;
+
+  QUESTIONS.forEach((q, idx) => {
+    const ans = userAnswers[idx];
+    if (ans === null) blank++;
+    else if (ans === q.answer) correct++;
+    else wrong++;
+  });
+
+  const score10 = ((correct / QUESTIONS.length) * 10).toFixed(2).replace(/\.00$/, "");
+  const timeUsedSec = EXAM_DURATION_SEC - Math.max(0, remainingSec);
+  const usedMin = Math.floor(timeUsedSec / 60);
+  const usedSec = timeUsedSec % 60;
+
+  document.getElementById("resStudentInfo").textContent = `Học sinh: ${studentName} · Thời gian làm bài: ${usedMin} phút ${usedSec} giây`;
+  document.getElementById("resScore").textContent = score10;
+  document.getElementById("resCorrect").textContent = correct;
+  document.getElementById("resWrong").textContent = wrong;
+  document.getElementById("resBlank").textContent = blank;
+
+  let remark = "";
+  const numScore = parseFloat(score10);
+  if (numScore >= 9) remark = "🌟 Xuất sắc! Bạn nắm rất vững kiến thức và kỹ năng tiếng Anh lớp 11 trình độ B1.";
+  else if (numScore >= 7) remark = "👏 Rất tốt! Bạn đã đạt năng lực B1 vững vàng, hãy xem lại vài câu sai để tối ưu điểm số nhé.";
+  else if (numScore >= 5) remark = "👍 Khá tốt! Hãy rà soát lại phần ngữ pháp, nghe hiểu và từ vựng học thuật bên dưới nhé.";
+  else remark = "💪 Cần cố gắng thêm! Bạn hãy đọc kỹ phần giải thích chi tiết từng câu để củng cố kiến thức nhé.";
+  document.getElementById("resRemark").textContent = remark;
+
+  document.getElementById("filterWrongBtn").textContent = `Xem câu sai / bỏ trống (${wrong + blank})`;
+
+  // Tạo nội dung xuất báo cáo gửi cô giáo
+  const letters = ["A", "B", "C", "D"];
+  const nowStr = new Date().toLocaleString("vi-VN");
+  let lines = [
+    "==========================================",
+    "KẾT QUẢ BÀI THI THỬ TIẾNG ANH TRỰC TUYẾN",
+    EXAM_TITLE,
+    "==========================================",
+    `Họ và tên học sinh: ${studentName}`,
+    `Thời điểm nộp bài: ${nowStr}`,
+    `Thời gian làm bài: ${usedMin} phút ${usedSec} giây`,
+    `Điểm số: ${score10} / 10 điểm`,
+    `Số câu đúng: ${correct}/40 | Sai: ${wrong}/40 | Bỏ trống: ${blank}/40`,
+    "------------------------------------------",
+    "CHI TIẾT BÀI LÀM:"
+  ];
+
+  QUESTIONS.forEach((q, idx) => {
+    const uAns = userAnswers[idx];
+    const uStr = uAns === null ? "Bỏ trống" : `${letters[uAns]}. ${q.options[uAns]}`;
+    const cStr = `${letters[q.answer]}. ${q.options[q.answer]}`;
+    const mark = uAns === q.answer ? "[ĐÚNG]" : uAns === null ? "[BỎ TRỐNG]" : "[SAI]";
+    lines.push(`Câu ${q.id} ${mark}: Chọn = ${uStr} | Đáp án = ${cStr}`);
+  });
+  examSummaryText = lines.join("\n");
+
+  renderReviewList("all");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderReviewList(filterMode) {
+  const container = document.getElementById("reviewList");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  let shown = 0;
+  QUESTIONS.forEach((q, idx) => {
+    const uAns = userAnswers[idx];
+    const isCorrect = uAns === q.answer;
+    const isBlank = uAns === null;
+
+    if (filterMode === "wrong_blank" && isCorrect) return;
+    shown++;
+
+    const card = document.createElement("div");
+    card.className = "review-card " + (isCorrect ? "is-correct" : isBlank ? "is-blank" : "is-wrong");
+
+    const badgeClass = isCorrect ? "correct" : isBlank ? "blank" : "wrong";
+    const badgeText = isCorrect ? "✅ Đúng (+0.25đ)" : isBlank ? "⚪ Bỏ trống" : "❌ Sai";
+
+    let extraContext = "";
+    if (q.part === 1) {
+      extraContext = `<div style="font-size:0.86rem; color:#475569; margin-bottom:6px;">🎧 <em>Transcript: "${q.audioScript}"</em></div>`;
+    }
+
+    const optsHtml = q.options.map((opt, oIdx) => {
+      let cls = "rev-opt";
+      if (oIdx === q.answer) cls += " right-ans";
+      else if (oIdx === uAns && uAns !== q.answer) cls += " user-wrong";
+      return `<div class="${cls}"><strong>${letters[oIdx]}.</strong> ${opt}</div>`;
+    }).join("");
+
+    card.innerHTML = `
+      <div class="review-q-head">
+        <strong>Câu ${q.id}: ${q.question}</strong>
+        <span class="review-badge ${badgeClass}">${badgeText}</span>
+      </div>
+      ${extraContext}
+      <div class="review-options">${optsHtml}</div>
+      <div class="explain-box">💡 <strong>Giải thích:</strong> ${q.explanation}</div>
+    `;
+    container.appendChild(card);
+  });
+
+  if (shown === 0) {
+    container.innerHTML = `<div class="review-card is-correct" style="text-align:center;">🎉 Tuyệt vời! Bạn không có câu nào sai hoặc bỏ trống.</div>`;
+  }
+}
+
+// Bộ lọc câu sai / tất cả
+document.getElementById("filterAllBtn").addEventListener("click", function () {
+  document.getElementById("filterAllBtn").classList.add("active");
+  document.getElementById("filterWrongBtn").classList.remove("active");
+  renderReviewList("all");
+});
+
+document.getElementById("filterWrongBtn").addEventListener("click", function () {
+  document.getElementById("filterWrongBtn").classList.add("active");
+  document.getElementById("filterAllBtn").classList.remove("active");
+  renderReviewList("wrong_blank");
+});
+
+// Tải file .txt gửi cô
+document.getElementById("downloadTxtBtn").addEventListener("click", () => {
+  const safeName = studentName.replace(/[^a-zA-Z0-9\u00C0-\u1EF9\s_-]/g, "").trim().replace(/\s+/g, "_") || "HocSinh";
+  const blob = new Blob([examSummaryText], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `KetQua_De01_Lop11_B1_${safeName}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast("📥 Đã tải tệp kết quả (.txt)!");
+});
+
+// Sao chép kết quả
+document.getElementById("copyResultBtn").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(examSummaryText);
+    showToast("📋 Đã sao chép kết quả vào bộ nhớ tạm!");
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = examSummaryText;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showToast("📋 Đã sao chép kết quả!");
+  }
+});
+
+// In phần chữa bài
+document.getElementById("printReviewBtn").addEventListener("click", () => {
+  window.print();
+});
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2600);
+}
+</script>
+</body>
+</html>
