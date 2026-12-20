@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tài năng Tiếng Anh Lớp 3 (2026 - 2027)</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 20px;
+      color: #1e293b;
+    }
+    .container {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    h1 {
+      color: #1e3a8a;
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+    p {
+      color: #64748b;
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+    .search-box {
+      margin-bottom: 20px;
+    }
+    .search-box input {
+      width: 100%;
+      max-width: 320px;
+      padding: 10px 16px;
+      font-size: 16px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      outline: none;
+      text-align: center;
+    }
+    .search-box input:focus {
+      border-color: #2563eb;
+    }
+    .grid-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 12px;
+    }
+    .btn {
+      display: block;
+      padding: 12px 8px;
+      background-color: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 15px;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+    .btn:hover {
+      background-color: #1d4ed8;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>TÀI NĂNG TIẾNG ANH LỚP 3</h1>
+    <p>Năm học 2026 - 2027 • Chọn đề bên dưới để bắt đầu làm bài</p>
+    
+    <div class="search-box">
+      <input type="number" id="searchInput" placeholder="Nhập số đề cần tìm (1 - 100)..." onkeyup="filterTests()" min="1" max="100">
+    </div>
+
+    <div class="grid-list" id="testGrid"></div>
+  </div>
+
+  <script>
+    const grid = document.getElementById('testGrid');
+    
+    // Tự động tạo 100 nút từ Đề 1 đến Đề 100
+    for (let i = 1; i <= 100; i++) {
+      const link = document.createElement('a');
+      link.href = `de${i}.html`; 
+      link.className = 'btn';
+      link.textContent = `Đề ${i}`;
+      link.setAttribute('data-num', i);
+      grid.appendChild(link);
+    }
+
+    // Hàm lọc nhanh số đề khi nhập vào ô tìm kiếm
+    function filterTests() {
+      const val = document.getElementById('searchInput').value.trim();
+      const buttons = grid.getElementsByClassName('btn');
+      for (let btn of buttons) {
+        const num = btn.getAttribute('data-num');
+        if (val === '' || num.includes(val)) {
+          btn.style.display = 'block';
+        } else {
+          btn.style.display = 'none';
+        }
+      }
+    }
+  </script>
+</body>
+</html>
